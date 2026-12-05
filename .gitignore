@@ -7,3 +7,5 @@ out
 /.gradle
 node_modules
 dist
+.mcp.json
+airlock.local.toml
