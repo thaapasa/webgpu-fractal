@@ -16,7 +16,7 @@ Bishop_
 | Panning (mouse, touch)              | ✅ Done                                                                    |
 | Smooth 60 FPS rendering             | ✅ Done                                                                    |
 | Color schemes                       | ✅ Done (19 palettes: 12 cosine + 7 gradient!)                             |
-| Multiple fractal types              | ✅ Done (10 base types + Julia variants = 20 total)                        |
+| Multiple fractal types              | ✅ Done (11 base types + Julia variants = 22 total)                        |
 | Julia sets                          | ✅ Done (with interactive picker mode!)                                    |
 | URL bookmarking                     | ✅ Done (shareable links + context-sensitive famous locations per fractal) |
 | Tourist mode                        | ✅ Done (Option A: Famous Locations Tour)                                  |

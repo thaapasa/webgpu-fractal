@@ -30,7 +30,7 @@ export interface FractalBlendParams {
 
 /**
  * Base fractal types that can be blended (z² family).
- * Phoenix, Multibrot3, Multibrot4 are NOT blendable.
+ * Phoenix, Multibrot3, Multibrot4 and Triple Dragon are NOT blendable.
  */
 const BLENDABLE_BASE_TYPES = new Set([0, 1, 2, 3, 4, 8, 9]); // Mandelbrot, BurningShip, Tricorn, Celtic, Buffalo, Funky, Perpendicular
 

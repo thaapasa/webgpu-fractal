@@ -39,15 +39,26 @@ mise install
 npm run dev
 ```
 
-Then open your browser at the URL Vite prints (usually `http://localhost:5173`). If you see a blank
-page, check the console. If you see "WebGPU Not Supported," use a modern browser with WebGPU
-enabled.
+Then open `http://localhost:12110` in your browser. If you see a blank page, check the console. If
+you see "WebGPU Not Supported," use a modern browser with WebGPU enabled.
+
+### Local development tasks
+
+Run `mise start` to start the local development tasks in [dekit](https://dekit.run), a process
+manager with a terminal UI. mise installs dekit, and `dekit.yaml` lists its tasks. dekit starts the
+Vite dev server at `http://localhost:12110`. The other tasks start only when you ask for them: the
+checks (lint with `--fix` and format), the production build, the build for `examples/`, and the
+preview of the production build at `http://localhost:12111`.
+
+In the UI, select a task and press `s` to start it, `r` to restart it or `x` to stop it. Press `q`
+to quit, and then `d` to leave the tasks running in the background. A running dekit keeps its own
+copy of the tasks, so after you edit `dekit.yaml`, run `dekit reload --yes` to take the changes.
 
 **Build for production:**
 
 ```bash
 npm run build
-npm run preview   # optional: serve the built app locally
+npm run preview   # optional: serve the built app at http://localhost:12111
 ```
 
 **Build for the `examples/` folder:**
@@ -132,7 +143,7 @@ others—or bookmark it to return later.
 
 ### Fractal Types
 
-The app includes **10 base fractal types**, each with a Julia variant (20 total). Cycle through them
+The app includes **11 base fractal types**, each with a Julia variant (22 total). Cycle through them
 with `f`/`F`:
 
 | Base Fractal      | Formula                                 | Julia Variant       |
@@ -147,12 +158,13 @@ with `f`/`F`:
 | **Multibrot⁴**    | z = z⁴ + c                              | Multibrot⁴ Julia    |
 | **Funky**         | z = \|Re(z)\| + i·Im(z²) + c            | Funky Julia         |
 | **Perpendicular** | z = Re(z)·\|Im(z)\| + c (perpendicular) | Perpendicular Julia |
+| **Triple Dragon** | z = z³ / (z³ + 1) + c                   | Triple Dragon Julia |
 
 ### Julia Picker Mode
 
 Press **j** to enter Julia picker mode. Click anywhere on any base fractal to select a Julia
 constant. The corresponding Julia set variant will render immediately. Press **j** again to return
-to your previous fractal and view. This works with all 10 base fractal types — each has its own
+to your previous fractal and view. This works with all 11 base fractal types — each has its own
 unique Julia family to explore.
 
 ### Tourist Mode
@@ -257,6 +269,9 @@ available. Press **x** to switch to SDR on an HDR display.
 ## Documentation
 
 - [Architecture Overview](./ARCHITECTURE.md) — System design and component reference
+- [Design](./design/FractalExplorer/README.md) — The Brilliant design project, such as the social
+  preview image
+- [Assets](./assets/README.md) — The social preview image and how to make it
 
 The rest of the detailed documentation lives in `docs/`:
 

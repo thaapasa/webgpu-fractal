@@ -15,3 +15,6 @@ package-lock.json
 # WGSL shaders (Prettier doesn't understand WGSL syntax)
 *.wgsl
 
+
+# Brilliant design project, written by the Brilliant app
+design/

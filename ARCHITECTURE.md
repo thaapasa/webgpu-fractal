@@ -22,9 +22,10 @@ project. I've organized it by component responsibility."_ _— Jennifer Simms_
 ## System Overview
 
 Fractal Explorer is a GPU-accelerated fractal renderer built with TypeScript and WebGPU. The
-application supports 10 base fractal types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo,
-Phoenix, Multibrot³, Multibrot⁴, Funky, Perpendicular) each with a Julia variant (20 total), runs
-entirely in the browser, and features HDR (High Dynamic Range) rendering on compatible displays.
+application supports 11 base fractal types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo,
+Phoenix, Multibrot³, Multibrot⁴, Funky, Perpendicular, Triple Dragon) each with a Julia variant (22
+total), runs entirely in the browser, and features HDR (High Dynamic Range) rendering on compatible
+displays.
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
@@ -135,9 +136,9 @@ The central orchestrator that ties all components together.
 
 **Key Features:**
 
-- **Multiple fractal types**: 10 base types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo,
-  Phoenix, Multibrot³, Multibrot⁴, Funky, Perpendicular), each with Julia variant — 20 total (cycle
-  with `f`/`F` keys)
+- **Multiple fractal types**: 11 base types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo,
+  Phoenix, Multibrot³, Multibrot⁴, Funky, Perpendicular, Triple Dragon), each with Julia variant —
+  22 total (cycle with `f`/`F` keys)
 - **Julia picker mode**: Select Julia constant by clicking on any base fractal (`j` key)
 - **Auto-scaling iterations**: Automatically increases `maxIterations` as zoom deepens (configurable
   with `+`/`-` keys)
@@ -853,6 +854,7 @@ src/
 | Document                                                                  | Purpose                                     |
 | ------------------------------------------------------------------------- | ------------------------------------------- |
 | [README.md](./README.md)                                                  | Quick start and user guide                  |
+| [design/FractalExplorer/README.md](./design/FractalExplorer/README.md)    | Brilliant design project                    |
 | [fractal-webapp-spec.md](./docs/fractal-webapp-spec.md)                   | Product vision and requirements             |
 | [phase-1-implementation-plan.md](./docs/phase-1-implementation-plan.md)   | Phase 1 technical plan                      |
 | [deep-zoom-precision-plan.md](./docs/deep-zoom-precision-plan.md)         | Future precision improvements               |

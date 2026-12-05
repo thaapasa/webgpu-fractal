@@ -20,6 +20,12 @@ export default defineConfig({
     sourcemap: true,
   },
   server: {
+    port: 12110,
+    strictPort: true,
     open: true, // Auto-open browser on dev server start
+  },
+  preview: {
+    port: 12111,
+    strictPort: true,
   },
 });
