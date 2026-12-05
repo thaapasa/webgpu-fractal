@@ -408,6 +408,12 @@ export class InputHandler {
         e.preventDefault();
         this.callbacks.onBrightnessReset?.();
         break;
+      case 'x':
+      case 'X':
+        // x: switch between HDR and SDR output
+        e.preventDefault();
+        this.callbacks.onToggleHdr?.();
+        break;
       case 'f':
         e.preventDefault();
         // Start long-press detection (unless already held or repeating)

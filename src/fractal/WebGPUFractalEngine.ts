@@ -59,11 +59,15 @@ export class WebGPUFractalEngine {
   private inputHandler: InputHandler;
 
   private pipeline!: GPURenderPipeline;
+  private shaderModule!: GPUShaderModule;
+  private pipelineLayout!: GPUPipelineLayout;
   private uniformBuffer!: GPUBuffer;
   private bindGroup!: GPUBindGroup;
 
   private postProcessing: PostProcessingPipeline;
   private postProcessPresetIndex = 0;
+  /** Canvas format the pipelines were built for. */
+  private pipelineFormat: GPUTextureFormat;
 
   private overlays!: OverlayManager;
 
@@ -86,6 +90,7 @@ export class WebGPUFractalEngine {
     this.renderer = renderer;
     this.state = new FractalState();
     this.postProcessing = new PostProcessingPipeline(renderer.device, renderer.format);
+    this.pipelineFormat = renderer.format;
 
     this.inputHandler = new InputHandler(
       canvas,
@@ -105,6 +110,7 @@ export class WebGPUFractalEngine {
     // Listen for HDR display changes
     renderer.setOnHdrChange(() => {
       console.log('HDR status changed, re-rendering...');
+      engine.handleFormatChange();
       engine.render();
     });
 
@@ -124,7 +130,7 @@ export class WebGPUFractalEngine {
     const device = this.renderer.device;
 
     // Create shader module
-    const shaderModule = device.createShaderModule({
+    this.shaderModule = device.createShaderModule({
       label: 'Mandelbrot Shader',
       code: shaderSource,
     });
@@ -161,21 +167,30 @@ export class WebGPUFractalEngine {
     });
 
     // Create pipeline layout
-    const pipelineLayout = device.createPipelineLayout({
+    this.pipelineLayout = device.createPipelineLayout({
       label: 'Pipeline Layout',
       bindGroupLayouts: [bindGroupLayout],
     });
 
-    // Create render pipeline
-    this.pipeline = device.createRenderPipeline({
+    this.createRenderPipeline();
+
+    console.log('WebGPU pipeline initialized');
+  }
+
+  /**
+   * Create the fractal render pipeline for the current canvas format.
+   * Called again whenever the format changes (HDR switched on or off).
+   */
+  private createRenderPipeline(): void {
+    this.pipeline = this.renderer.device.createRenderPipeline({
       label: 'Mandelbrot Pipeline',
-      layout: pipelineLayout,
+      layout: this.pipelineLayout,
       vertex: {
-        module: shaderModule,
+        module: this.shaderModule,
         entryPoint: 'vertexMain',
       },
       fragment: {
-        module: shaderModule,
+        module: this.shaderModule,
         entryPoint: 'fragmentMain',
         targets: [
           {
@@ -187,8 +202,21 @@ export class WebGPUFractalEngine {
         topology: 'triangle-list',
       },
     });
+  }
 
-    console.log('WebGPU pipeline initialized');
+  /**
+   * Rebuild everything that depends on the canvas texture format. The format
+   * switches between rgba16float (HDR) and the preferred format (SDR).
+   */
+  private handleFormatChange(): void {
+    if (this.pipelineFormat === this.renderer.format) return;
+    this.pipelineFormat = this.renderer.format;
+    this.createRenderPipeline();
+    this.postProcessing.destroy();
+    this.postProcessing = new PostProcessingPipeline(this.renderer.device, this.renderer.format);
+    this.postProcessing.setPreset(POST_PROCESS_PRESETS[this.postProcessPresetIndex]);
+    const canvas = this.renderer.canvas;
+    this.postProcessing.resize(canvas.width, canvas.height);
   }
 
   private createInputCallbacks(): import('../controls/InputCallbacks').InputCallbacks {
@@ -201,6 +229,7 @@ export class WebGPUFractalEngine {
       onColorOffsetReset: () => this.resetColorOffset(),
       onBrightnessAdjust: (direction) => this.adjustHdrBrightness(direction),
       onBrightnessReset: () => this.resetHdrBrightness(),
+      onToggleHdr: () => this.toggleHdr(),
       onFractalCycle: (direction) => this.cycleFractalType(direction),
       onFractalCycleAnimate: (direction) => this.animateFractalCycle(direction),
       onToggleJuliaMode: () => this.toggleJuliaPickerMode(),
@@ -463,6 +492,20 @@ export class WebGPUFractalEngine {
       );
     }
     // Cosine palettes in SDR mode: do nothing (no effect)
+    this.render();
+  }
+
+  /**
+   * Switch between HDR and SDR output. Only has an effect on HDR displays.
+   */
+  private toggleHdr(): void {
+    if (!this.renderer.displaySupportsHDR) {
+      this.overlays.notification.info('HDR is not available on this display', 1500);
+      return;
+    }
+    this.renderer.setHdrDisabledByUser(!this.renderer.hdrDisabledByUser);
+    this.handleFormatChange();
+    this.overlays.notification.info(this.renderer.hdrEnabled ? 'HDR on' : 'SDR (HDR off)', 1500);
     this.render();
   }
 

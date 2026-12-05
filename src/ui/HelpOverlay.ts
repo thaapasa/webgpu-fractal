@@ -81,6 +81,7 @@ export class HelpOverlay {
           <div class="help-section-content">
             ${this.helpRow('B / Shift+B', 'Adjust brightness*')}
             ${this.helpRow('D', 'Reset brightness')}
+            ${this.helpRow('X', 'Switch HDR / SDR')}
           </div>
           <div class="help-note">*HDR bias or SDR gradient brightness</div>
         </div>

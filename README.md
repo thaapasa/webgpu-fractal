@@ -92,6 +92,7 @@ then `npx serve examples` to preview locally.
 | **b**            | Extend HDR bright region                   |
 | **B** (shift)    | Contract HDR bright region                 |
 | **d**            | Reset HDR brightness                       |
+| **x**            | Switch between HDR and SDR output          |
 | **1–9**          | Jump to famous locations (tap or hold)     |
 | **t**            | Toggle tourist mode (auto-exploration)     |
 | **s**            | Copy shareable link to clipboard           |
@@ -249,7 +250,7 @@ support is in progress. Older browsers get a polite error message. Update your s
 
 **HDR Support:** Requires a display that reports `(dynamic-range: high)` to the browser. Most modern
 HDR monitors and MacBooks with HDR displays work. The app auto-detects and enables HDR when
-available.
+available. Press **x** to switch to SDR on an HDR display.
 
 ---
 

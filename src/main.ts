@@ -60,6 +60,7 @@ async function init(): Promise<void> {
     console.log('  - < / > to shift colors (coarse)');
     console.log('  - b / B to adjust brightness (HDR bias or SDR gradient)');
     console.log('  - d to reset brightness');
+    console.log('  - x to switch between HDR and SDR');
     console.log('  - s to share/copy bookmark URL');
     console.log('  - 1-9 to visit famous locations');
     console.log('  - h to toggle help overlay');

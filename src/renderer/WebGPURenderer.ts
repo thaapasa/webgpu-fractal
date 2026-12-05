@@ -18,6 +18,8 @@ export class WebGPURenderer {
   public hdrEnabled: boolean = false;
   /** Whether the display currently reports HDR support. */
   private _displaySupportsHDR: boolean = false;
+  /** Whether the user has turned HDR off, forcing SDR on an HDR display. */
+  private _hdrDisabledByUser: boolean = false;
   /** Media query for dynamic range detection */
   private hdrMediaQuery: MediaQueryList | null = null;
   /** Callback for HDR status changes */
@@ -34,6 +36,23 @@ export class WebGPURenderer {
    */
   get displaySupportsHDR(): boolean {
     return this._displaySupportsHDR;
+  }
+
+  /**
+   * Whether the user has turned HDR off
+   */
+  get hdrDisabledByUser(): boolean {
+    return this._hdrDisabledByUser;
+  }
+
+  /**
+   * Turn HDR off or back on. Reconfigures the canvas context, which can change
+   * the texture format, so callers must rebuild format-dependent pipelines.
+   */
+  setHdrDisabledByUser(disabled: boolean): void {
+    if (disabled === this._hdrDisabledByUser) return;
+    this._hdrDisabledByUser = disabled;
+    this.configureContext();
   }
 
   /**
@@ -100,7 +119,7 @@ export class WebGPURenderer {
     // Determine format - use rgba16float for HDR, otherwise preferred format
     const preferredFormat = navigator.gpu.getPreferredCanvasFormat();
 
-    if (this.displaySupportsHDR) {
+    if (this.displaySupportsHDR && !this._hdrDisabledByUser) {
       // Try to configure with HDR
       try {
         this.format = 'rgba16float';

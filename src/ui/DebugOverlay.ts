@@ -46,7 +46,7 @@ export class DebugOverlay {
         ? `HDR (${state.hdrBrightnessBias > 0 ? '+' : ''}${state.hdrBrightnessBias.toFixed(2)})`
         : 'HDR'
       : state.displaySupportsHDR
-        ? 'HDR available'
+        ? 'SDR (HDR off)'
         : 'SDR';
 
     // Show SDR gradient brightness if adjusted (only relevant for SDR + gradient)

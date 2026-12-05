@@ -188,7 +188,9 @@ context.configure({
 **HDR Detection:**
 
 The renderer uses `matchMedia('(dynamic-range: high)')` to detect HDR displays and listens for
-changes when the user modifies display settings.
+changes when the user modifies display settings. The `x` key turns HDR off on an HDR display. A
+change in HDR state can change the canvas format, so the engine then rebuilds the fractal pipeline
+and the post-processing pipeline.
 
 ### 4. Palettes (`src/renderer/palettes/`)
 
@@ -315,6 +317,7 @@ new InputHandler(canvas, viewState, onChange, callbacks);
 | `b`          | Extend HDR bright region                 |
 | `B`          | Contract HDR bright region               |
 | `d`          | Reset HDR brightness                     |
+| `x`          | Switch between HDR and SDR output        |
 | `1`–`9`      | Jump to famous locations (tap or hold)   |
 | `t`          | Toggle tourist mode (auto-exploration)   |
 | `s`          | Copy shareable URL to clipboard          |

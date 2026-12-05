@@ -25,6 +25,7 @@ export interface InputCallbacks {
   // Brightness controls
   onBrightnessAdjust?(direction: 1 | -1): void;
   onBrightnessReset?(): void;
+  onToggleHdr?(): void;
 
   // Fractal type controls
   onFractalCycle?(direction: 1 | -1): void;
