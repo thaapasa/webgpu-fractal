@@ -866,6 +866,7 @@ src/
 | [fractal-webapp-spec.md](./docs/fractal-webapp-spec.md)                   | Product vision and requirements             |
 | [phase-1-implementation-plan.md](./docs/phase-1-implementation-plan.md)   | Phase 1 technical plan                      |
 | [deep-zoom-precision-plan.md](./docs/deep-zoom-precision-plan.md)         | Future precision improvements               |
+| [future-fractal-types.md](./docs/future-fractal-types.md)                 | Candidate fractal types to add              |
 | [cleanup-plan.md](./docs/cleanup-plan.md)                                 | Code structure refactoring plan             |
 | [tourist-mode-plan.md](./docs/tourist-mode-plan.md)                       | Tourist mode spec (✅ implemented)          |
 | [fractal-interpolation-design.md](./docs/fractal-interpolation-design.md) | Fractal type interpolation (✅ implemented) |

@@ -286,6 +286,7 @@ The rest of the detailed documentation lives in `docs/`:
 - [Post-Processing Plan](./docs/post-processing-plan.md) — GPU post-processing effects (✅ complete)
 - [Deep Zoom Precision Plan](./docs/deep-zoom-precision-plan.md) — Arbitrary precision roadmap
   (future)
+- [Future Fractal Types](./docs/future-fractal-types.md) — Candidate fractal types to add (future)
 
 ---
 
