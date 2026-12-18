@@ -185,7 +185,7 @@ fn iterateBlended(z: vec2f, c: vec2f) -> vec2f {
   // Blend between z.y and abs(z.y)
   zp.y = mix(z.y, abs(z.y), u.blendPreAbsIm);
 
-  // Optionally negate Im after abs (for Burning Ship's downward orientation)
+  // Optionally use -|Im(z)| instead of |Im(z)| (Burning Ship, Perpendicular Burning Ship)
   zp.y = mix(zp.y, -abs(z.y), u.blendPreNegIm);
 
   // Compute z² = (x² - y²) + 2xy·i
@@ -196,7 +196,7 @@ fn iterateBlended(z: vec2f, c: vec2f) -> vec2f {
   var resultRe = mix(zSqRe, abs(zSqRe), u.blendPostAbsRe);
   var resultIm = mix(zSqIm, abs(zSqIm), u.blendPostAbsIm);
 
-  // Optionally negate Im (for Tricorn conjugate, Buffalo, Perpendicular)
+  // Optionally negate Im (for Tricorn conjugate, Buffalo, Perpendicular Mandelbrot)
   resultIm = mix(resultIm, -resultIm, u.blendPostNegIm);
 
   // Add c and return
@@ -293,13 +293,14 @@ fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
     }
     // LEGACY MODE: Fractal type dispatch using base type
     // 0: Mandelbrot/Julia, 1: Burning Ship, 2: Tricorn, 3: Celtic,
-    // 4: Buffalo, 5: Phoenix, 6: Multibrot3, 7: Multibrot4, 8: Funky, 9: Perpendicular
+    // 4: Buffalo, 5: Phoenix, 6: Multibrot3, 7: Multibrot4, 8: Perpendicular Burning Ship,
+    // 9: Perpendicular Mandelbrot, 10: Triple Dragon
     else if (baseType == 0) {
       // Mandelbrot / Julia: z² + c
       z = vec2f(z.x * z.x - z.y * z.y + c.x, 2.0 * z.x * z.y + c.y);
     }
     else if (baseType == 1) {
-      // Burning Ship: |z|² + c (take abs before squaring)
+      // Burning Ship: (|Re(z)| - i·|Im(z)|)² + c
       z = vec2f(abs(z.x), -abs(z.y));
       z = vec2f(z.x * z.x - z.y * z.y + c.x, 2.0 * z.x * z.y + c.y);
     }
@@ -345,9 +346,10 @@ fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
       z = vec2f(zSq.x * zSq.x - zSq.y * zSq.y + c.x, 2.0 * zSq.x * zSq.y + c.y);
     }
     else if (baseType == 8) {
-      // Funky Mandelbrot (happy accident!): Re(z) + |Im(z)|i then square
-      z = vec2f(z.x, abs(z.y));
-      z = vec2f(z.x * z.x - z.y * z.y + c.x, 2.0 * z.x * z.y + c.y);
+      // Perpendicular Burning Ship: (Re(z) - i·|Im(z)|)² + c
+      // w = x - i|y|, w² = x² - y² - 2x|y|i
+      let ay = abs(z.y);
+      z = vec2f(z.x * z.x - ay * ay + c.x, -2.0 * z.x * ay + c.y);
     }
     else if (baseType == 9) {
       // Perpendicular Mandelbrot: (|Re(z)| - i·Im(z))² + c

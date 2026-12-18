@@ -117,21 +117,22 @@ Zoom centers on where you're pointing. Not the center of the screen. Because tha
 
 Press number keys **1–9** to visit curated fractal locations. **Tap** for an instant jump, or
 **hold** the key for a smooth animated transition. Locations are **context-sensitive** — the
-available spots depend on your current fractal type. Each of the 10 fractal families has its own
+available spots depend on your current fractal type. Each of the 11 fractal families has its own
 collection of interesting locations, including both base fractal views and Julia set showcases.
 
-| Fractal Family | Example Locations                                     |
-| -------------- | ----------------------------------------------------- |
-| Mandelbrot     | Seahorse Valley, Elephant Valley, Douady Rabbit Julia |
-| Burning Ship   | Main Ship, The Armada, Space Brain Julia              |
-| Tricorn        | Lightning Bolts, Spiral Mosaic Julia                  |
-| Celtic         | Celtic Knot, Tendrils Julia                           |
-| Buffalo        | Overgrown Cities, Industrial Snowflake Julia          |
-| Phoenix        | Classic Phoenix Julia, Fiery Phoenix                  |
-| Multibrot³     | Three-fold Spirals, Spiral Galaxies Julia             |
-| Multibrot⁴     | Atomic Spirals Julia, Triple Elephant Valley          |
-| Funky          | Tulip Bulb, Battleship Julia                          |
-| Perpendicular  | Seed Pod, Peacock Eyes Julia                          |
+| Fractal Family             | Example Locations                                     |
+| -------------------------- | ----------------------------------------------------- |
+| Mandelbrot                 | Seahorse Valley, Elephant Valley, Douady Rabbit Julia |
+| Burning Ship               | Main Ship, The Armada, Space Brain Julia              |
+| Tricorn                    | Lightning Bolts, Spiral Mosaic Julia                  |
+| Celtic                     | Celtic Knot, Tendrils Julia                           |
+| Buffalo                    | Overgrown Cities, Industrial Snowflake Julia          |
+| Phoenix                    | Classic Phoenix Julia, Fiery Phoenix                  |
+| Multibrot³                 | Three-fold Spirals, Spiral Galaxies Julia             |
+| Multibrot⁴                 | Atomic Spirals Julia, Triple Elephant Valley          |
+| Perpendicular Burning Ship | Tulip Bulb, Battleship Julia                          |
+| Perpendicular Mandelbrot   | Seed Pod, Peacock Eyes Julia                          |
+| Triple Dragon              | Triple Dragon Parameter Space, Tank Tread Julia       |
 
 Switch fractal types with `f`/`F`, then use `1`–`9` to explore that family's highlights.
 
@@ -146,19 +147,19 @@ others—or bookmark it to return later.
 The app includes **11 base fractal types**, each with a Julia variant (22 total). Cycle through them
 with `f`/`F`:
 
-| Base Fractal      | Formula                                 | Julia Variant       |
-| ----------------- | --------------------------------------- | ------------------- |
-| **Mandelbrot**    | z = z² + c                              | Mandelbrot Julia    |
-| **Burning Ship**  | z = (\|Re(z)\| + i\|Im(z)\|)² + c       | Burning Ship Julia  |
-| **Tricorn**       | z = conj(z)² + c                        | Tricorn Julia       |
-| **Celtic**        | z = (\|Re(z²)\| + i·Im(z²)) + c         | Celtic Julia        |
-| **Buffalo**       | z = \|z²\| + c                          | Buffalo Julia       |
-| **Phoenix**       | z = z² + c + p·z_prev                   | Phoenix Julia       |
-| **Multibrot³**    | z = z³ + c                              | Multibrot³ Julia    |
-| **Multibrot⁴**    | z = z⁴ + c                              | Multibrot⁴ Julia    |
-| **Funky**         | z = \|Re(z)\| + i·Im(z²) + c            | Funky Julia         |
-| **Perpendicular** | z = Re(z)·\|Im(z)\| + c (perpendicular) | Perpendicular Julia |
-| **Triple Dragon** | z = z³ / (z³ + 1) + c                   | Triple Dragon Julia |
+| Base Fractal                   | Formula                           | Julia Variant                    |
+| ------------------------------ | --------------------------------- | -------------------------------- |
+| **Mandelbrot**                 | z = z² + c                        | Mandelbrot Julia                 |
+| **Burning Ship**               | z = (\|Re(z)\| - i\|Im(z)\|)² + c | Burning Ship Julia               |
+| **Tricorn**                    | z = conj(z)² + c                  | Tricorn Julia                    |
+| **Celtic**                     | z = (\|Re(z²)\| + i·Im(z²)) + c   | Celtic Julia                     |
+| **Buffalo**                    | z = \|z²\| + c                    | Buffalo Julia                    |
+| **Phoenix**                    | z = z² + c + p·z_prev             | Phoenix Julia                    |
+| **Multibrot³**                 | z = z³ + c                        | Multibrot³ Julia                 |
+| **Multibrot⁴**                 | z = z⁴ + c                        | Multibrot⁴ Julia                 |
+| **Perpendicular Burning Ship** | z = (Re(z) - i\|Im(z)\|)² + c     | Perpendicular Burning Ship Julia |
+| **Perpendicular Mandelbrot**   | z = (\|Re(z)\| - i·Im(z))² + c    | Perpendicular Mandelbrot Julia   |
+| **Triple Dragon**              | z = z³ / (z³ + 1) + c             | Triple Dragon Julia              |
 
 ### Julia Picker Mode
 

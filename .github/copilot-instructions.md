@@ -2,8 +2,8 @@
 
 This project is a WebGPU fractal renderer with HDR support, built with TypeScript and Vite. It
 supports 11 fractal types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo, Phoenix, Multibrot³,
-Multibrot⁴, Funky, Perpendicular, Triple Dragon), each with a Julia variant (22 total), and features
-context-sensitive famous locations per fractal family.
+Multibrot⁴, Perpendicular Burning Ship, Perpendicular Mandelbrot, Triple Dragon), each with a Julia
+variant (22 total), and features context-sensitive famous locations per fractal family.
 
 ## Available Personas
 

@@ -1,5 +1,5 @@
 /**
- * Perpendicular Famous Locations
+ * Perpendicular Mandelbrot Famous Locations
  *
  * "Perpendicular to reality."
  * - Skippy the Magnificent
@@ -9,12 +9,12 @@ import { FractalType } from '../../types';
 import { createLocation } from './helpers';
 import { FamousLocation } from './types';
 
-export const PERPENDICULAR_LOCATIONS: FamousLocation[] = [
+export const PERPENDICULAR_MANDELBROT_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Perpendicular Overview',
+    'Perpendicular Mandelbrot Overview',
     'The Perpendicular Mandelbrot variant',
     '1',
-    FractalType.Perpendicular,
+    FractalType.PerpendicularMandelbrot,
     -0.5,
     0,
     0.32,
@@ -24,7 +24,7 @@ export const PERPENDICULAR_LOCATIONS: FamousLocation[] = [
     'Seed Pod',
     'A pod-like structure near the head of the main shape',
     '2',
-    FractalType.Perpendicular,
+    FractalType.PerpendicularMandelbrot,
     -0.7734996631118647,
     0.12393043736115505,
     250,
@@ -34,7 +34,7 @@ export const PERPENDICULAR_LOCATIONS: FamousLocation[] = [
     'Bird of Prey',
     'Waveform bird flying out to get you',
     '3',
-    FractalType.PerpendicularJulia,
+    FractalType.PerpendicularMandelbrotJulia,
     0,
     0,
     0.35,
@@ -48,7 +48,7 @@ export const PERPENDICULAR_LOCATIONS: FamousLocation[] = [
     'Old Dragon',
     'Bird-like shape with leathery frayed wings',
     '4',
-    FractalType.PerpendicularJulia,
+    FractalType.PerpendicularMandelbrotJulia,
     0,
     0,
     0.3913248754208607,
@@ -62,7 +62,7 @@ export const PERPENDICULAR_LOCATIONS: FamousLocation[] = [
     'Peacock Eyes',
     'Glowing eyes of a brightly coloured peacock',
     '5',
-    FractalType.PerpendicularJulia,
+    FractalType.PerpendicularMandelbrotJulia,
     0,
     -0.8821542839734092,
     2.8,
@@ -72,7 +72,7 @@ export const PERPENDICULAR_LOCATIONS: FamousLocation[] = [
     'Mask of the Ancients',
     'A detailed mask with intricate patterns',
     '6',
-    FractalType.PerpendicularJulia,
+    FractalType.PerpendicularMandelbrotJulia,
     0,
     0,
     0.42,

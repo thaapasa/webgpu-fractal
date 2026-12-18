@@ -9,12 +9,12 @@ import { FractalType, getBaseFractalType } from '../../types';
 import { BUFFALO_LOCATIONS } from './buffalo';
 import { BURNING_SHIP_LOCATIONS } from './burningShip';
 import { CELTIC_LOCATIONS } from './celtic';
-import { FUNKY_LOCATIONS } from './funky';
 // Import all location arrays
 import { MANDELBROT_LOCATIONS } from './mandelbrot';
 import { MULTIBROT3_LOCATIONS } from './multibrot3';
 import { MULTIBROT4_LOCATIONS } from './multibrot4';
-import { PERPENDICULAR_LOCATIONS } from './perpendicular';
+import { PERPENDICULAR_BURNING_SHIP_LOCATIONS } from './perpendicularBurningShip';
+import { PERPENDICULAR_MANDELBROT_LOCATIONS } from './perpendicularMandelbrot';
 import { PHOENIX_LOCATIONS } from './phoenix';
 import { TRICORN_LOCATIONS } from './tricorn';
 import { TRIPLE_DRAGON_LOCATIONS } from './tripleDragon';
@@ -37,8 +37,8 @@ const LOCATIONS_BY_FRACTAL: Map<FractalType, FamousLocation[]> = new Map([
   [FractalType.Phoenix, PHOENIX_LOCATIONS],
   [FractalType.Multibrot3, MULTIBROT3_LOCATIONS],
   [FractalType.Multibrot4, MULTIBROT4_LOCATIONS],
-  [FractalType.Funky, FUNKY_LOCATIONS],
-  [FractalType.Perpendicular, PERPENDICULAR_LOCATIONS],
+  [FractalType.PerpendicularBurningShip, PERPENDICULAR_BURNING_SHIP_LOCATIONS],
+  [FractalType.PerpendicularMandelbrot, PERPENDICULAR_MANDELBROT_LOCATIONS],
   [FractalType.TripleDragon, TRIPLE_DRAGON_LOCATIONS],
 ]);
 
@@ -84,11 +84,11 @@ export {
   BUFFALO_LOCATIONS,
   BURNING_SHIP_LOCATIONS,
   CELTIC_LOCATIONS,
-  FUNKY_LOCATIONS,
   MANDELBROT_LOCATIONS,
   MULTIBROT3_LOCATIONS,
   MULTIBROT4_LOCATIONS,
-  PERPENDICULAR_LOCATIONS,
+  PERPENDICULAR_BURNING_SHIP_LOCATIONS,
+  PERPENDICULAR_MANDELBROT_LOCATIONS,
   PHOENIX_LOCATIONS,
   TRICORN_LOCATIONS,
   TRIPLE_DRAGON_LOCATIONS,

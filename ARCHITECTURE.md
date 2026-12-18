@@ -23,9 +23,9 @@ project. I've organized it by component responsibility."_ _— Jennifer Simms_
 
 Fractal Explorer is a GPU-accelerated fractal renderer built with TypeScript and WebGPU. The
 application supports 11 base fractal types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo,
-Phoenix, Multibrot³, Multibrot⁴, Funky, Perpendicular, Triple Dragon) each with a Julia variant (22
-total), runs entirely in the browser, and features HDR (High Dynamic Range) rendering on compatible
-displays.
+Phoenix, Multibrot³, Multibrot⁴, Perpendicular Burning Ship, Perpendicular Mandelbrot, Triple
+Dragon) each with a Julia variant (22 total), runs entirely in the browser, and features HDR (High
+Dynamic Range) rendering on compatible displays.
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
@@ -137,8 +137,8 @@ The central orchestrator that ties all components together.
 **Key Features:**
 
 - **Multiple fractal types**: 11 base types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo,
-  Phoenix, Multibrot³, Multibrot⁴, Funky, Perpendicular, Triple Dragon), each with Julia variant —
-  22 total (cycle with `f`/`F` keys)
+  Phoenix, Multibrot³, Multibrot⁴, Perpendicular Burning Ship, Perpendicular Mandelbrot, Triple
+  Dragon), each with Julia variant — 22 total (cycle with `f`/`F` keys)
 - **Julia picker mode**: Select Julia constant by clicking on any base fractal (`j` key)
 - **Auto-scaling iterations**: Automatically increases `maxIterations` as zoom deepens (configurable
   with `+`/`-` keys)
@@ -360,19 +360,20 @@ Curated collection of interesting fractal coordinates, organized by fractal fami
 
 ```
 locations/
-├── types.ts         # FamousLocation interface
-├── helpers.ts       # createLocation factory function
-├── mandelbrot.ts    # 9 Mandelbrot/Julia locations
-├── burningShip.ts   # 8 Burning Ship locations
-├── tricorn.ts       # 7 Tricorn locations
-├── celtic.ts        # 7 Celtic locations
-├── buffalo.ts       # 6 Buffalo locations
-├── phoenix.ts       # 5 Phoenix locations
-├── multibrot3.ts    # 7 Multibrot³ locations
-├── multibrot4.ts    # 5 Multibrot⁴ locations
-├── funky.ts         # 7 Funky locations
-├── perpendicular.ts # 6 Perpendicular locations
-└── index.ts         # Re-exports and accessor functions
+├── types.ts                    # FamousLocation interface
+├── helpers.ts                  # createLocation factory function
+├── mandelbrot.ts               # 9 Mandelbrot/Julia locations
+├── burningShip.ts              # 8 Burning Ship locations
+├── tricorn.ts                  # 7 Tricorn locations
+├── celtic.ts                   # 7 Celtic locations
+├── buffalo.ts                  # 6 Buffalo locations
+├── phoenix.ts                  # 5 Phoenix locations
+├── multibrot3.ts               # 7 Multibrot³ locations
+├── multibrot4.ts               # 5 Multibrot⁴ locations
+├── perpendicularBurningShip.ts # 7 Perpendicular Burning Ship locations
+├── perpendicularMandelbrot.ts  # 6 Perpendicular Mandelbrot locations
+├── tripleDragon.ts             # 5 Triple Dragon locations
+└── index.ts                    # Re-exports and accessor functions
 ```
 
 **Context-Sensitive Locations:**
@@ -381,18 +382,19 @@ Locations are organized by base fractal type. When you press a number key `1`–
 location from the current fractal's family. Both base and Julia variants of a fractal share the same
 location collection.
 
-| Fractal Family | # Locations | Example Locations                          |
-| -------------- | ----------- | ------------------------------------------ |
-| Mandelbrot     | 9           | Seahorse Valley, Douady Rabbit Julia       |
-| Burning Ship   | 8           | Main Ship, The Armada, Space Brain Julia   |
-| Tricorn        | 7           | Lightning Bolts Julia, Spiral Mosaic Julia |
-| Celtic         | 7           | Celtic Knot, Tendrils Julia, Petri Dish    |
-| Buffalo        | 6           | Overgrown Cities, Industrial Snowflake     |
-| Phoenix        | 5           | Classic Phoenix Julia, Fiery Phoenix       |
-| Multibrot³     | 7           | Three-fold Spirals, Spiral Galaxies Julia  |
-| Multibrot⁴     | 5           | Atomic Spirals Julia, Triple Elephant      |
-| Funky          | 7           | Tulip Bulb, Battleship Julia               |
-| Perpendicular  | 6           | Seed Pod, Peacock Eyes Julia               |
+| Fractal Family             | # Locations | Example Locations                               |
+| -------------------------- | ----------- | ----------------------------------------------- |
+| Mandelbrot                 | 9           | Seahorse Valley, Douady Rabbit Julia            |
+| Burning Ship               | 8           | Main Ship, The Armada, Space Brain Julia        |
+| Tricorn                    | 7           | Lightning Bolts Julia, Spiral Mosaic Julia      |
+| Celtic                     | 7           | Celtic Knot, Tendrils Julia, Petri Dish         |
+| Buffalo                    | 6           | Overgrown Cities, Industrial Snowflake          |
+| Phoenix                    | 5           | Classic Phoenix Julia, Fiery Phoenix            |
+| Multibrot³                 | 7           | Three-fold Spirals, Spiral Galaxies Julia       |
+| Multibrot⁴                 | 5           | Atomic Spirals Julia, Triple Elephant           |
+| Perpendicular Burning Ship | 7           | Tulip Bulb, Battleship Julia                    |
+| Perpendicular Mandelbrot   | 6           | Seed Pod, Peacock Eyes Julia                    |
+| Triple Dragon              | 5           | Triple Dragon Parameter Space, Tank Tread Julia |
 
 Each location stores complete `BookmarkState` including position, zoom, fractal type, palette, color
 offset, and iteration settings.
@@ -438,11 +440,11 @@ Parameters and utilities for smooth interpolation between fractal types.
 
 **Key Concepts:**
 
-- **z² family blending**: Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo, Funky, Perpendicular
-  can morph between each other
+- **z² family blending**: Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo, Perpendicular Burning
+  Ship, Perpendicular Mandelbrot can morph between each other
 - **Julia/Mandelbrot blending**: Smooth transition between c-space and z-space exploration
-- **Non-blendable types**: Phoenix, Multibrot³, Multibrot⁴ require fade transitions (different
-  iteration formulas)
+- **Non-blendable types**: Phoenix, Multibrot³, Multibrot⁴, and Triple Dragon require fade
+  transitions (different iteration formulas)
 
 **Exports:**
 
@@ -630,28 +632,30 @@ The core fractal computation with HDR support:
 
 **Fractal Types:**
 
-| Value | Name                | Formula                                 |
-| ----- | ------------------- | --------------------------------------- |
-| 0     | Mandelbrot          | z = z² + c                              |
-| 1     | Mandelbrot Julia    | z = z² + c (z starts at pixel, c fixed) |
-| 2     | Burning Ship        | z = (\|Re(z)\| + i\|Im(z)\|)² + c       |
-| 3     | Burning Ship Julia  | Burning Ship with fixed c               |
-| 4     | Tricorn             | z = conj(z)² + c                        |
-| 5     | Tricorn Julia       | Tricorn with fixed c                    |
-| 6     | Celtic              | z = (\|Re(z²)\| + i·Im(z²)) + c         |
-| 7     | Celtic Julia        | Celtic with fixed c                     |
-| 8     | Buffalo             | z = \|z²\| + c                          |
-| 9     | Buffalo Julia       | Buffalo with fixed c                    |
-| 10    | Phoenix             | z = z² + c + p·z_prev                   |
-| 11    | Phoenix Julia       | Phoenix with fixed c                    |
-| 12    | Multibrot³          | z = z³ + c                              |
-| 13    | Multibrot³ Julia    | Multibrot³ with fixed c                 |
-| 14    | Multibrot⁴          | z = z⁴ + c                              |
-| 15    | Multibrot⁴ Julia    | Multibrot⁴ with fixed c                 |
-| 16    | Funky               | z = \|Re(z)\| + i·Im(z²) + c            |
-| 17    | Funky Julia         | Funky with fixed c                      |
-| 18    | Perpendicular       | z = Re(z)·\|Im(z)\| (perpendicular) + c |
-| 19    | Perpendicular Julia | Perpendicular with fixed c              |
+| Value | Name                             | Formula                                          |
+| ----- | -------------------------------- | ------------------------------------------------ |
+| 0     | Mandelbrot                       | z = z² + c                                       |
+| 1     | Mandelbrot Julia                 | z = z² + c (z starts at pixel, c fixed)          |
+| 2     | Burning Ship                     | z = (\|Re(z)\| - i\|Im(z)\|)² + c                |
+| 3     | Burning Ship Julia               | Burning Ship with fixed c                        |
+| 4     | Tricorn                          | z = conj(z)² + c                                 |
+| 5     | Tricorn Julia                    | Tricorn with fixed c                             |
+| 6     | Celtic                           | z = (\|Re(z²)\| + i·Im(z²)) + c                  |
+| 7     | Celtic Julia                     | Celtic with fixed c                              |
+| 8     | Buffalo                          | z = \|z²\| + c                                   |
+| 9     | Buffalo Julia                    | Buffalo with fixed c                             |
+| 10    | Phoenix                          | z = z² + c + p·z_prev                            |
+| 11    | Phoenix Julia                    | Phoenix with fixed c                             |
+| 12    | Multibrot³                       | z = z³ + c                                       |
+| 13    | Multibrot³ Julia                 | Multibrot³ with fixed c                          |
+| 14    | Multibrot⁴                       | z = z⁴ + c                                       |
+| 15    | Multibrot⁴ Julia                 | Multibrot⁴ with fixed c                          |
+| 16    | Perpendicular Burning Ship       | z = (Re(z) - i\|Im(z)\|)² + c                    |
+| 17    | Perpendicular Burning Ship Julia | Perpendicular Burning Ship with fixed c          |
+| 18    | Perpendicular Mandelbrot         | z = (\|Re(z)\| - i·Im(z))² + c                   |
+| 19    | Perpendicular Mandelbrot Julia   | Perpendicular Mandelbrot with fixed c            |
+| 20    | Triple Dragon                    | z = z³ / (z³ + 1) + c (z starts at pixel, c = 0) |
+| 21    | Triple Dragon Julia              | Triple Dragon with fixed c                       |
 
 **Algorithm:**
 
@@ -784,67 +788,68 @@ maxIter = BASE + SCALE × log₁₀(zoom)^POWER
 
 ```
 src/
-├── main.ts                        # Application entry point
-├── types.ts                       # Re-exports all types
+├── main.ts                             # Application entry point
+├── types.ts                            # Re-exports all types
 ├── bookmark/
-│   ├── BookmarkManager.ts         # URL-based state sharing
-│   ├── famousLocations.ts         # Facade (re-exports from locations/)
+│   ├── BookmarkManager.ts              # URL-based state sharing
+│   ├── famousLocations.ts              # Facade (re-exports from locations/)
 │   └── locations/
-│       ├── index.ts               # Re-exports and accessor functions
-│       ├── types.ts               # FamousLocation interface
-│       ├── helpers.ts             # createLocation factory
-│       ├── mandelbrot.ts          # Mandelbrot locations
-│       ├── burningShip.ts         # Burning Ship locations
-│       ├── tricorn.ts             # Tricorn locations
-│       ├── celtic.ts              # Celtic locations
-│       ├── buffalo.ts             # Buffalo locations
-│       ├── phoenix.ts             # Phoenix locations
-│       ├── multibrot3.ts          # Multibrot³ locations
-│       ├── multibrot4.ts          # Multibrot⁴ locations
-│       ├── funky.ts               # Funky locations
-│       └── perpendicular.ts       # Perpendicular locations
+│       ├── index.ts                    # Re-exports and accessor functions
+│       ├── types.ts                    # FamousLocation interface
+│       ├── helpers.ts                  # createLocation factory
+│       ├── mandelbrot.ts               # Mandelbrot locations
+│       ├── burningShip.ts              # Burning Ship locations
+│       ├── tricorn.ts                  # Tricorn locations
+│       ├── celtic.ts                   # Celtic locations
+│       ├── buffalo.ts                  # Buffalo locations
+│       ├── phoenix.ts                  # Phoenix locations
+│       ├── multibrot3.ts               # Multibrot³ locations
+│       ├── multibrot4.ts               # Multibrot⁴ locations
+│       ├── perpendicularBurningShip.ts # Perpendicular Burning Ship locations
+│       ├── perpendicularMandelbrot.ts  # Perpendicular Mandelbrot locations
+│       └── tripleDragon.ts             # Triple Dragon locations
 ├── controls/
-│   ├── InputCallbacks.ts          # Input callback interface
-│   ├── InputHandler.ts            # Mouse, touch, keyboard events
-│   └── ViewState.ts               # Pan/zoom state management
+│   ├── InputCallbacks.ts               # Input callback interface
+│   ├── InputHandler.ts                 # Mouse, touch, keyboard events
+│   └── ViewState.ts                    # Pan/zoom state management
 ├── fractal/
-│   ├── FractalBlend.ts            # Fractal type interpolation
-│   └── WebGPUFractalEngine.ts     # Central orchestrator
+│   ├── FractalBlend.ts                 # Fractal type interpolation
+│   └── WebGPUFractalEngine.ts          # Central orchestrator
 ├── renderer/
-│   ├── WebGPURenderer.ts          # WebGPU context and HDR config
-│   ├── Palette.ts                 # Facade (re-exports from palettes/)
+│   ├── WebGPURenderer.ts               # WebGPU context and HDR config
+│   ├── Palette.ts                      # Facade (re-exports from palettes/)
 │   ├── palettes/
-│   │   ├── index.ts               # Module exports
-│   │   ├── types.ts               # Palette type definitions
-│   │   ├── cosinePalettes.ts      # Cosine palette data (12 palettes)
-│   │   ├── gradientPalettes.ts    # Gradient palette data (7 + HDR)
-│   │   └── helpers.ts             # Accessor functions
+│   │   ├── index.ts                    # Module exports
+│   │   ├── types.ts                    # Palette type definitions
+│   │   ├── cosinePalettes.ts           # Cosine palette data (12 palettes)
+│   │   ├── gradientPalettes.ts         # Gradient palette data (7 + HDR)
+│   │   └── helpers.ts                  # Accessor functions
 │   ├── postprocess/
-│   │   ├── index.ts               # Re-exports
-│   │   ├── PostProcessState.ts    # Settings, presets, and defaults
-│   │   └── PostProcessingPipeline.ts # Multi-pass GPU pipeline manager
+│   │   ├── index.ts                    # Re-exports
+│   │   ├── PostProcessState.ts         # Settings, presets, and defaults
+│   │   └── PostProcessingPipeline.ts   # Multi-pass GPU pipeline manager
 │   └── shaders/
-│       ├── mandelbrot.wgsl        # WGSL shader (fractal + HDR)
-│       ├── bloom-extract.wgsl     # Brightness extraction for bloom
-│       ├── blur.wgsl              # Separable Gaussian blur
-│       └── composite.wgsl        # Final composite (bloom + effects + ACES)
+│       ├── mandelbrot.wgsl             # WGSL shader (fractal + HDR)
+│       ├── bloom-extract.wgsl          # Brightness extraction for bloom
+│       ├── blur.wgsl                   # Separable Gaussian blur
+│       └── composite.wgsl              # Final composite (bloom + effects + ACES)
 ├── state/
-│   ├── index.ts                   # Module exports
-│   └── FractalState.ts            # Centralized state management
+│   ├── index.ts                        # Module exports
+│   └── FractalState.ts                 # Centralized state management
 ├── tourist/
-│   └── TouristMode.ts             # Automated fractal exploration
+│   └── TouristMode.ts                  # Automated fractal exploration
 ├── types/
-│   ├── index.ts                   # Re-exports all types
-│   ├── Complex.ts                 # Complex number type and operations
-│   ├── Point.ts                   # Screen and fractal coordinate points
-│   └── Color.ts                   # RGB colors and Vec3/Vec4 types
+│   ├── index.ts                        # Re-exports all types
+│   ├── Complex.ts                      # Complex number type and operations
+│   ├── Point.ts                        # Screen and fractal coordinate points
+│   └── Color.ts                        # RGB colors and Vec3/Vec4 types
 └── ui/
-    ├── index.ts                   # Module exports
-    ├── OverlayManager.ts          # Coordinates all UI overlays
-    ├── DebugOverlay.ts            # Status bar (zoom, iterations, etc.)
-    ├── FPSOverlay.ts              # Frames per second counter
-    ├── HelpOverlay.ts             # Keyboard shortcuts overlay
-    └── NotificationOverlay.ts     # Toast notifications
+    ├── index.ts                        # Module exports
+    ├── OverlayManager.ts               # Coordinates all UI overlays
+    ├── DebugOverlay.ts                 # Status bar (zoom, iterations, etc.)
+    ├── FPSOverlay.ts                   # Frames per second counter
+    ├── HelpOverlay.ts                  # Keyboard shortcuts overlay
+    └── NotificationOverlay.ts          # Toast notifications
 ```
 
 ---

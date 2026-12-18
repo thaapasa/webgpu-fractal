@@ -46,15 +46,15 @@ z_new = transform(z)² + c
 
 Where `transform()` varies by fractal type. The differences can be expressed as:
 
-| Fractal       | Pre-square transform | Post-square transform       |
-| ------------- | -------------------- | --------------------------- |
-| Mandelbrot    | z                    | z²                          |
-| Burning Ship  | (abs(Re), -abs(Im))  | z²                          |
-| Tricorn       | z                    | conj(z²)                    |
-| Celtic        | z                    | (abs(Re(z²)), Im(z²))       |
-| Buffalo       | z                    | (abs(Re(z²)), -abs(Im(z²))) |
-| Funky         | (Re, abs(Im))        | z²                          |
-| Perpendicular | (abs(Re), Im)        | z²                          |
+| Fractal                    | Pre-square transform | Post-square transform       |
+| -------------------------- | -------------------- | --------------------------- |
+| Mandelbrot                 | z                    | z²                          |
+| Burning Ship               | (abs(Re), -abs(Im))  | z²                          |
+| Tricorn                    | z                    | conj(z²)                    |
+| Celtic                     | z                    | (abs(Re(z²)), Im(z²))       |
+| Buffalo                    | z                    | (abs(Re(z²)), -abs(Im(z²))) |
+| Perpendicular Burning Ship | (Re, -abs(Im))       | z²                          |
+| Perpendicular Mandelbrot   | (abs(Re), Im)        | conj(z²)                    |
 
 ## Interpolation Parameters
 
@@ -62,27 +62,27 @@ We can parameterize these transforms with blend factors (0 to 1):
 
 ### Pre-square operations (applied to z before squaring)
 
-- `preAbsRe`: When 1, use |Re(z)|. (Perpendicular uses this)
-- `preAbsIm`: When 1, use |Im(z)|. (Burning Ship, Funky use this)
-- `preNegIm`: When 1, negate Im after abs. (Burning Ship uses this)
+- `preAbsRe`: When 1, use |Re(z)|. (Perpendicular Mandelbrot uses this)
+- `preAbsIm`: When 1, use |Im(z)|. (Burning Ship and Perpendicular Burning Ship use this)
+- `preNegIm`: When 1, use -|Im(z)| instead of |Im(z)|. (Burning Ship and Perpendicular Burning Ship
+  use this)
 
 ### Post-square operations (applied to z² before adding c)
 
-- `postAbsRe`: When 1, use |Re(z²)|. (Celtic, Buffalo use this)
+- `postAbsRe`: When 1, use |Re(z²)|. (Celtic and Buffalo use this)
 - `postAbsIm`: When 1, use |Im(z²)|. (Buffalo uses this)
-- `conjugate`: When 1, negate Im(z²). (Tricorn uses this)
-- `postNegIm`: When 1, negate Im. (Buffalo uses this)
+- `postNegIm`: When 1, negate Im(z²). (Tricorn, Buffalo, and Perpendicular Mandelbrot use this)
 
 ### Fractal type to blend parameters mapping
 
 ```
-Mandelbrot:     preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=0, postAbsIm=0, conjugate=0, postNegIm=0
-Burning Ship:   preAbsRe=1, preAbsIm=1, preNegIm=1, postAbsRe=0, postAbsIm=0, conjugate=0, postNegIm=0
-Tricorn:        preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=0, postAbsIm=0, conjugate=1, postNegIm=0
-Celtic:         preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=1, postAbsIm=0, conjugate=0, postNegIm=0
-Buffalo:        preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=1, postAbsIm=1, conjugate=0, postNegIm=1
-Funky:          preAbsRe=0, preAbsIm=1, preNegIm=0, postAbsRe=0, postAbsIm=0, conjugate=0, postNegIm=0
-Perpendicular:  preAbsRe=1, preAbsIm=0, preNegIm=0, postAbsRe=0, postAbsIm=0, conjugate=0, postNegIm=1
+Mandelbrot:                 preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=0, postAbsIm=0, postNegIm=0
+Burning Ship:               preAbsRe=1, preAbsIm=1, preNegIm=1, postAbsRe=0, postAbsIm=0, postNegIm=0
+Tricorn:                    preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=0, postAbsIm=0, postNegIm=1
+Celtic:                     preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=1, postAbsIm=0, postNegIm=0
+Buffalo:                    preAbsRe=0, preAbsIm=0, preNegIm=0, postAbsRe=1, postAbsIm=1, postNegIm=1
+Perpendicular Burning Ship: preAbsRe=0, preAbsIm=1, preNegIm=1, postAbsRe=0, postAbsIm=0, postNegIm=0
+Perpendicular Mandelbrot:   preAbsRe=1, preAbsIm=0, preNegIm=0, postAbsRe=0, postAbsIm=0, postNegIm=1
 ```
 
 ## Shader Implementation
@@ -124,6 +124,7 @@ The following cannot be smoothly interpolated with the z² family:
 
 - **Multibrot³/⁴**: Different polynomial degree (z³, z⁴). No mathematical path from z² to z³.
 - **Phoenix**: Has memory term (z\_{n-1}). Fundamentally different iteration structure.
+- **Triple Dragon**: Rational map z³ / (z³ + 1) + c, not a polynomial.
 
 When transitioning to/from these, we should:
 

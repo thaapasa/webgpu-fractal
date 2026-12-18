@@ -14,17 +14,17 @@ import { FractalType, isJuliaType } from '../types';
 export interface FractalBlendParams {
   /** Julia blend: 0 = Mandelbrot-style (z=0, c=pos), 1 = Julia-style (z=pos, c=juliaC) */
   juliaBlend: number;
-  /** Apply abs to Re(z) before squaring (Burning Ship, Perpendicular) */
+  /** Apply abs to Re(z) before squaring (Burning Ship, Perpendicular Mandelbrot) */
   preAbsRe: number;
-  /** Apply abs to Im(z) before squaring (Burning Ship, Funky) */
+  /** Apply abs to Im(z) before squaring (Burning Ship, Perpendicular Burning Ship) */
   preAbsIm: number;
-  /** Negate Im(z) after abs (Burning Ship orientation) */
+  /** Use -|Im(z)| instead of |Im(z)| (Burning Ship, Perpendicular Burning Ship) */
   preNegIm: number;
   /** Apply abs to Re(z²) after squaring (Celtic, Buffalo) */
   postAbsRe: number;
   /** Apply abs to Im(z²) after squaring (Buffalo) */
   postAbsIm: number;
-  /** Negate Im(z²) (Tricorn, Buffalo, Perpendicular) */
+  /** Negate Im(z²) (Tricorn, Buffalo, Perpendicular Mandelbrot) */
   postNegIm: number;
 }
 
@@ -32,7 +32,7 @@ export interface FractalBlendParams {
  * Base fractal types that can be blended (z² family).
  * Phoenix, Multibrot3, Multibrot4 and Triple Dragon are NOT blendable.
  */
-const BLENDABLE_BASE_TYPES = new Set([0, 1, 2, 3, 4, 8, 9]); // Mandelbrot, BurningShip, Tricorn, Celtic, Buffalo, Funky, Perpendicular
+const BLENDABLE_BASE_TYPES = new Set([0, 1, 2, 3, 4, 8, 9]); // Mandelbrot, BurningShip, Tricorn, Celtic, Buffalo, PerpendicularBurningShip, PerpendicularMandelbrot
 
 /**
  * Check if a fractal type supports smooth blending.
@@ -115,18 +115,18 @@ export function getFractalBlendParams(fractalType: FractalType): FractalBlendPar
       return null;
     case 7: // Multibrot4 - NOT BLENDABLE (z⁴)
       return null;
-    case 8: // Funky
+    case 8: // Perpendicular Burning Ship
       params = {
         juliaBlend: 0,
         preAbsRe: 0,
         preAbsIm: 1,
-        preNegIm: 0,
+        preNegIm: 1,
         postAbsRe: 0,
         postAbsIm: 0,
         postNegIm: 0,
       };
       break;
-    case 9: // Perpendicular
+    case 9: // Perpendicular Mandelbrot
       params = {
         juliaBlend: 0,
         preAbsRe: 1,

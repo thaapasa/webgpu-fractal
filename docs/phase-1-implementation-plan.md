@@ -32,8 +32,8 @@ All Phase 1 features have been implemented and are working. See
 These features were not in the original Phase 1 spec but have been added:
 
 - **Multiple fractal types** — 10 base types (Mandelbrot, Burning Ship, Tricorn, Celtic, Buffalo,
-  Phoenix, Multibrot³, Multibrot⁴, Funky, Perpendicular) each with Julia variant = 20 total (cycle
-  with `f`/`F`)
+  Phoenix, Multibrot³, Multibrot⁴, Perpendicular Burning Ship, Perpendicular Mandelbrot) each with
+  Julia variant = 20 total (cycle with `f`/`F`)
 - **Julia picker mode** — Click on any base fractal to select Julia constant (`j` key)
 - **19 color palettes** — 12 cosine palettes (`c`/`C`) + 7 gradient palettes (`g`/`G`) (spec called
   for 1 basic scheme)
