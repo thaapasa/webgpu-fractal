@@ -11,8 +11,8 @@ import { FamousLocation } from './types';
 
 export const MULTIBROT4_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Multibrot⁴ Overview',
-    'The four-fold symmetric z⁴ Multibrot',
+    'Multibrot⁴',
+    'The whole set: three round lobes around the centre, each with a smaller bulb at its tip',
     '1',
     FractalType.Multibrot4,
     0,
@@ -22,7 +22,7 @@ export const MULTIBROT4_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Atomic Spirals',
-    'Structures resembling atomic orbitals with spiral patterns',
+    'Four glowing nuclei on a ring of beaded loops, like electron orbitals',
     '2',
     FractalType.Multibrot4Julia,
     0,
@@ -32,7 +32,7 @@ export const MULTIBROT4_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Triple Elephant Valley',
-    "Now there's three elephants in each group!",
+    'Elephant trunks curling in threes above each bulb along the edge',
     '3',
     FractalType.Multibrot4,
     -0.2726362830546699,
@@ -42,7 +42,7 @@ export const MULTIBROT4_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Starscape',
-    'Spiraling galaxies surrounding a black hole',
+    'Faint spiral galaxies around a black core, in four-fold symmetry',
     '4',
     FractalType.Multibrot4Julia,
     0,
@@ -56,7 +56,7 @@ export const MULTIBROT4_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Static Burst',
-    'Burst of electricity',
+    'Four fuzzy green arms spinning out from a bright core, like a pinwheel',
     '5',
     FractalType.Multibrot4Julia,
     0,

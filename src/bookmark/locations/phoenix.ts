@@ -11,8 +11,8 @@ import { FamousLocation } from './types';
 
 export const PHOENIX_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Phoenix Overview',
-    'The Phoenix parameter space',
+    'Phoenix',
+    'The parameter set: a black shield with blue streams flowing around it',
     '1',
     FractalType.Phoenix,
     -0.15,
@@ -22,7 +22,7 @@ export const PHOENIX_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Classic Phoenix Julia',
-    'The iconic feathery Phoenix fractal',
+    "Ushiki's classic parameters: two feathered golden birds facing each other",
     '2',
     FractalType.PhoenixJulia,
     0,
@@ -37,7 +37,7 @@ export const PHOENIX_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Phoenix Feathers',
-    'Detailed feather-like structures',
+    'A close-up of the classic set, with plumes curling into spirals',
     '3',
     FractalType.PhoenixJulia,
     0.38,
@@ -46,8 +46,8 @@ export const PHOENIX_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 5, juliaC: [-0.5, 0.5667] }
   ),
   createLocation(
-    'Golden Weaves',
-    'Bright golden patterns with intricate weaves',
+    'Golden Scarab',
+    'A gold, scaly body with four dark eyes around a glowing pink star',
     '4',
     FractalType.PhoenixJulia,
     0,
@@ -56,8 +56,8 @@ export const PHOENIX_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 2, colorOffset: 0.35, juliaC: [0.656142759731905, 0.0353380147311402] }
   ),
   createLocation(
-    'Fiery Phoenix',
-    'Fiery wings spreading outwards',
+    'Ember Butterfly',
+    'Butterfly wings drawn in glowing beaded loops around a cyan body',
     '5',
     FractalType.PhoenixJulia,
     0,

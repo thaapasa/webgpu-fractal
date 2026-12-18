@@ -11,8 +11,8 @@ import { FamousLocation } from './types';
 
 export const BUFFALO_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Buffalo Overview',
-    'The distinctive Buffalo fractal shape',
+    'Buffalo',
+    'The whole set, with a crumbling top edge, a glowing rim and small trees along the antenna',
     '1',
     FractalType.Buffalo,
     -0.7,
@@ -21,8 +21,8 @@ export const BUFFALO_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 2, colorOffset: 0.45 }
   ),
   createLocation(
-    'Overgrown Cities',
-    'Tree or cathedral-like structures emerging from real axis',
+    'Lakeside Forest',
+    'Fractal trees standing along the real axis, reflected in the water below',
     '2',
     FractalType.Buffalo,
     -1.75,
@@ -32,7 +32,7 @@ export const BUFFALO_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Industrial Snowflake',
-    'Snowflake-like patterns with industrial structures woven in',
+    'Frost-fern branches growing from a grid of textured pipes',
     '3',
     FractalType.BuffaloJulia,
     0.45,
@@ -41,8 +41,8 @@ export const BUFFALO_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 4, colorOffset: -0.1, juliaC: [-1.62727125821226, 0.00873720402364775] }
   ),
   createLocation(
-    'Plasma Bursts',
-    'Plasma-like bursts of color',
+    'Frilled Cushion',
+    'A soft, square body with frilly fringes at its four corners',
     '4',
     FractalType.BuffaloJulia,
     0,
@@ -51,8 +51,8 @@ export const BUFFALO_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 8, colorOffset: -0.75, juliaC: [0.2745030250648227, 0.1797320656871218] }
   ),
   createLocation(
-    'Intricate Patterns',
-    'Intricate patterns near the bottom of the main shape',
+    'Rose Window',
+    'Glowing red lacework in a fourfold pattern, like a cathedral rose window',
     '5',
     FractalType.BuffaloJulia,
     0,
@@ -62,7 +62,7 @@ export const BUFFALO_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Seed Pods',
-    'Spirals bursting with seeds',
+    'Four mirrored pods, each a spiral of seed-shaped cells, with c just past the cusp',
     '6',
     FractalType.BuffaloJulia,
     0,

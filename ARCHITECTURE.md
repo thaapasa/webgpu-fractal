@@ -382,19 +382,19 @@ Locations are organized by base fractal type. When you press a number key `1`–
 location from the current fractal's family. Both base and Julia variants of a fractal share the same
 location collection.
 
-| Fractal Family             | # Locations | Example Locations                               |
-| -------------------------- | ----------- | ----------------------------------------------- |
-| Mandelbrot                 | 9           | Seahorse Valley, Douady Rabbit Julia            |
-| Burning Ship               | 8           | Main Ship, The Armada, Space Brain Julia        |
-| Tricorn                    | 7           | Lightning Bolts Julia, Spiral Mosaic Julia      |
-| Celtic                     | 7           | Celtic Knot, Tendrils Julia, Petri Dish         |
-| Buffalo                    | 6           | Overgrown Cities, Industrial Snowflake          |
-| Phoenix                    | 5           | Classic Phoenix Julia, Fiery Phoenix            |
-| Multibrot³                 | 7           | Three-fold Spirals, Spiral Galaxies Julia       |
-| Multibrot⁴                 | 5           | Atomic Spirals Julia, Triple Elephant           |
-| Perpendicular Burning Ship | 7           | Tulip Bulb, Battleship Julia                    |
-| Perpendicular Mandelbrot   | 6           | Seed Pod, Peacock Eyes Julia                    |
-| Triple Dragon              | 5           | Triple Dragon Parameter Space, Tank Tread Julia |
+| Fractal Family             | # Locations | Example Locations                              |
+| -------------------------- | ----------- | ---------------------------------------------- |
+| Mandelbrot                 | 9           | Seahorse Valley, Douady Rabbit Julia           |
+| Burning Ship               | 8           | The Burning Ship, The Armada, Salamander Julia |
+| Tricorn                    | 7           | Lightning Bolts Julia, Spiral Mosaic Julia     |
+| Celtic                     | 7           | Leafy Spirals, Tendrils Julia, Petri Dish      |
+| Buffalo                    | 6           | Lakeside Forest, Industrial Snowflake          |
+| Phoenix                    | 5           | Classic Phoenix Julia, Ember Butterfly         |
+| Multibrot³                 | 7           | Three-fold Spirals, Spiral Galaxies Julia      |
+| Multibrot⁴                 | 5           | Atomic Spirals Julia, Triple Elephant          |
+| Perpendicular Burning Ship | 7           | Teardrop, Battleship Julia                     |
+| Perpendicular Mandelbrot   | 6           | Seed Pod, Peacock Eyes Julia                   |
+| Triple Dragon              | 5           | Three Dragons, Fire Wheel Julia                |
 
 Each location stores complete `BookmarkState` including position, zoom, fractal type, palette, color
 offset, and iteration settings.

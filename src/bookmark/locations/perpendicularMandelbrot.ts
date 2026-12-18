@@ -11,8 +11,8 @@ import { FamousLocation } from './types';
 
 export const PERPENDICULAR_MANDELBROT_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Perpendicular Mandelbrot Overview',
-    'The Perpendicular Mandelbrot variant',
+    'Perpendicular Mandelbrot',
+    'The whole set: a crescent body with frayed edges, a round bulb and an antenna to the left',
     '1',
     FractalType.PerpendicularMandelbrot,
     -0.5,
@@ -22,7 +22,7 @@ export const PERPENDICULAR_MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Seed Pod',
-    'A pod-like structure near the head of the main shape',
+    'A spindle-shaped pod off the edge of the set, its rim lined with spirals and seeds scattered inside',
     '2',
     FractalType.PerpendicularMandelbrot,
     -0.7734996631118647,
@@ -32,7 +32,7 @@ export const PERPENDICULAR_MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Bird of Prey',
-    'Waveform bird flying out to get you',
+    'Glowing red wings spread wide in a rippling wave',
     '3',
     FractalType.PerpendicularMandelbrotJulia,
     0,
@@ -46,7 +46,7 @@ export const PERPENDICULAR_MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Old Dragon',
-    'Bird-like shape with leathery frayed wings',
+    'A dragon with frayed, leathery wings and a row of black scales along its back',
     '4',
     FractalType.PerpendicularMandelbrotJulia,
     0,
@@ -60,7 +60,7 @@ export const PERPENDICULAR_MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Peacock Eyes',
-    'Glowing eyes of a brightly coloured peacock',
+    "Ringed eyes in teal and gold, like the eyespots on a peacock's tail",
     '5',
     FractalType.PerpendicularMandelbrotJulia,
     0,
@@ -70,7 +70,7 @@ export const PERPENDICULAR_MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Mask of the Ancients',
-    'A detailed mask with intricate patterns',
+    'A mirrored mask of dark lobes framed by spiral lacework',
     '6',
     FractalType.PerpendicularMandelbrotJulia,
     0,

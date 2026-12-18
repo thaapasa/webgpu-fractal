@@ -11,8 +11,8 @@ import { FamousLocation } from './types';
 
 export const MULTIBROT3_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Multibrot³ Overview',
-    'The three-fold symmetric z³ Multibrot',
+    'Multibrot³',
+    'The whole set: two round lobes back to back, with smaller bulbs at the top and bottom',
     '1',
     FractalType.Multibrot3,
     0,
@@ -22,7 +22,7 @@ export const MULTIBROT3_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'The Bulb',
-    'A bulbous extrusion from the main shape',
+    'A round bulb on the edge of a main lobe, with branching arms reaching outwards',
     '2',
     FractalType.Multibrot3,
     0.5852686308492299,
@@ -32,7 +32,7 @@ export const MULTIBROT3_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Three-fold Spirals',
-    'Bright pearly spirals with three-fold symmetry',
+    'Three black eyes ringed by gold spirals, in three-fold symmetry',
     '3',
     FractalType.Multibrot3Julia,
     0,
@@ -41,8 +41,8 @@ export const MULTIBROT3_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 10, colorOffset: 0.15, juliaC: [0.5448826747676219, 0.26362559338015445] }
   ),
   createLocation(
-    'Multibrot³ Julia',
-    'A Julia set with three-fold symmetry',
+    'Triskelion',
+    'Three curling arms of foamy blue spirals, like a triskelion',
     '4',
     FractalType.Multibrot3Julia,
     0,
@@ -52,7 +52,7 @@ export const MULTIBROT3_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Double Elephant Valley',
-    'Two elephants in each group',
+    'Elephant trunks curling in pairs below each bulb along the edge',
     '5',
     FractalType.Multibrot3,
     0.42814685603247177,
@@ -61,8 +61,8 @@ export const MULTIBROT3_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 3, colorOffset: 0 }
   ),
   createLocation(
-    'Wonky Spiral',
-    'Wonky spiral Julia structure from inside the main set',
+    'Rainbow Whirlpool',
+    'A rainbow strand winding into a tight whirlpool, seen up close',
     '6',
     FractalType.Multibrot3Julia,
     0.3695408370900379,
@@ -77,7 +77,7 @@ export const MULTIBROT3_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Spiral Galaxies',
-    'The wonky spiral Julia structure viewed as galaxies',
+    'The Rainbow Whirlpool set from afar: faint blue spirals in a dark, three-armed body',
     '7',
     FractalType.Multibrot3Julia,
     0,

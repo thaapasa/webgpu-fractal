@@ -17,8 +17,8 @@ import { FamousLocation } from './types';
 
 export const TRIPLE_DRAGON_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Triple Dragon Parameter Space',
-    'The canonical c = 0 view — three-fold symmetric Fatou dust',
+    'Triple Dragon',
+    'The c = 0 view: faint clusters of dust in three-fold symmetry',
     '1',
     FractalType.TripleDragon,
     0,
@@ -27,8 +27,8 @@ export const TRIPLE_DRAGON_LOCATIONS: FamousLocation[] = [
     { colorOffset: 0.15, maxIterationsOverride: 850 }
   ),
   createLocation(
-    'Dragon Overview',
-    'The three-fold symmetric connected dragon',
+    'Three Dragons',
+    'Three dragon heads with curled spiral eyes, joined at a small triangular knot',
     '2',
     FractalType.TripleDragonJulia,
     0,
@@ -42,8 +42,8 @@ export const TRIPLE_DRAGON_LOCATIONS: FamousLocation[] = [
     }
   ),
   createLocation(
-    'Light Blue',
-    'Thin dragon with intricate details',
+    'Frost Pinwheel',
+    'Thin, frosty arms of tiny spirals, winding out from the centre',
     '3',
     FractalType.TripleDragonJulia,
     0,
@@ -57,8 +57,8 @@ export const TRIPLE_DRAGON_LOCATIONS: FamousLocation[] = [
     }
   ),
   createLocation(
-    'Tank Tread',
-    'A connected dragon with endlessly branching arms',
+    'Fire Wheel',
+    'Three flame-edged arms spinning around a blue, braided centre',
     '4',
     FractalType.TripleDragonJulia,
     0,
@@ -71,8 +71,8 @@ export const TRIPLE_DRAGON_LOCATIONS: FamousLocation[] = [
     }
   ),
   createLocation(
-    'Bacteria Blot',
-    'Connected area with bright edges',
+    'Three Eyes',
+    'A dark, three-armed body with three glowing gold eyes and smaller ones along its rim',
     '5',
     FractalType.TripleDragonJulia,
     0,

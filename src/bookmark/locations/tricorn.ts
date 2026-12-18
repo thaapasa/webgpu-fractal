@@ -12,7 +12,7 @@ import { FamousLocation } from './types';
 export const TRICORN_LOCATIONS: FamousLocation[] = [
   createLocation(
     'Tricorn',
-    'The main tricorn shape with its distinctive three-cornered symmetry',
+    'The whole set, with three arms at 120° and an antenna at each tip',
     '1',
     FractalType.Tricorn,
     -0.1343398614022916,
@@ -22,7 +22,7 @@ export const TRICORN_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Skewed Mandelbrot',
-    'Skewed Mandelbrot from one of the main bulbs',
+    'A stretched mini Mandelbrot, wrapped in a web of branching filaments',
     '2',
     FractalType.Tricorn,
     -1.0683098234816064,
@@ -32,7 +32,7 @@ export const TRICORN_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Lightning Bolts',
-    'Lightning bolt-like patterns near the main cardioid edge',
+    'An S-shaped chain of branching, electric-blue filaments',
     '3',
     FractalType.TricornJulia,
     0,
@@ -42,7 +42,7 @@ export const TRICORN_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Water Lily Leaf',
-    'Leaf-like structures from the center of the edge of the main cardioid',
+    'Lobed green pads with small spirals curling in at the notches',
     '4',
     FractalType.TricornJulia,
     0,
@@ -51,8 +51,8 @@ export const TRICORN_LOCATIONS: FamousLocation[] = [
     { colorOffset: -0.7, juliaC: [-0.1254330794660274, 0.2407433439223678] }
   ),
   createLocation(
-    'Lightning Brain',
-    'Brain-like structures',
+    'Sunburst',
+    'A lobed blue core with spiral eyes on its rim and rays of tiny copies shooting outwards',
     '5',
     FractalType.TricornJulia,
     0,
@@ -62,7 +62,7 @@ export const TRICORN_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Spiral Mosaic',
-    'Mosaic patterns from the base of one of the main bulbs',
+    'Yellow and teal cells arranged in spirals along an S-shaped body',
     '6',
     FractalType.TricornJulia,
     0,
@@ -75,8 +75,8 @@ export const TRICORN_LOCATIONS: FamousLocation[] = [
     }
   ),
   createLocation(
-    'Electric Tendrils',
-    'Electric tendril patterns with bright highlights',
+    'Sea Sponge',
+    'A porous, lace-like body of teal cells with bright pinch points',
     '7',
     FractalType.TricornJulia,
     0,

@@ -12,7 +12,7 @@ import { FamousLocation } from './types';
 export const MANDELBROT_LOCATIONS: FamousLocation[] = [
   createLocation(
     'Mandelbrot',
-    'The famous Mandelbrot set',
+    'The whole set: main cardioid, period-2 bulb and the antenna',
     '1',
     FractalType.Mandelbrot,
     -0.5,
@@ -21,7 +21,7 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Seahorse Valley',
-    'The iconic seahorse-shaped spirals',
+    'Curled seahorse tails between the cardioid and the period-2 bulb',
     '2',
     FractalType.Mandelbrot,
     -0.7581249305506096,
@@ -31,7 +31,7 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Elephant Valley',
-    'Elephant trunk-like spirals on the positive real side',
+    'Rows of curled trunks near the cusp of the main cardioid',
     '3',
     FractalType.Mandelbrot,
     0.2746341335933571,
@@ -40,8 +40,8 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 3, colorOffset: -0.1 }
   ),
   createLocation(
-    'Double Spiral Valley',
-    'Beautiful double spirals deep in the set',
+    'Seahorse Tail',
+    'One spiral arm winding inwards, deep in Seahorse Valley',
     '4',
     FractalType.Mandelbrot,
     -0.743733589978665,
@@ -51,7 +51,7 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Spiral Galaxy',
-    'Galactic spiral arms emerging from chaos',
+    'Spiral arms around a bright core, below the real axis in Seahorse Valley',
     '5',
     FractalType.Mandelbrot,
     -0.7615484049386866,
@@ -61,7 +61,7 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Douady Rabbit',
-    'The famous rabbit-eared Julia set',
+    'The rabbit Julia set up close, with three lobes meeting at each junction',
     '6',
     FractalType.MandelbrotJulia,
     0,
@@ -71,7 +71,7 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Dragon Julia',
-    'Fierce dragon-like Julia set',
+    'Coiled dragon spirals, with c just outside the period-2 bulb',
     '7',
     FractalType.MandelbrotJulia,
     0,
@@ -80,8 +80,8 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 3, colorOffset: -0.5, juliaC: [-0.8, 0.156] }
   ),
   createLocation(
-    'Spiral Julia',
-    'Delicate spiral arms from the main cardioid edge',
+    'Twin Spiral Julia',
+    'Two large spirals, with c in Seahorse Valley',
     '8',
     FractalType.MandelbrotJulia,
     0,
@@ -90,8 +90,8 @@ export const MANDELBROT_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 8, colorOffset: 0.65, juliaC: [-0.75, 0.11] }
   ),
   createLocation(
-    'Dendrite Julia',
-    'Tree-like branching structure on the real axis',
+    'Broken Cauliflower',
+    'The cauliflower Julia set breaking apart, with c just past the cusp',
     '9',
     FractalType.MandelbrotJulia,
     0,

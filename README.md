@@ -123,16 +123,16 @@ collection of interesting locations, including both base fractal views and Julia
 | Fractal Family             | Example Locations                                     |
 | -------------------------- | ----------------------------------------------------- |
 | Mandelbrot                 | Seahorse Valley, Elephant Valley, Douady Rabbit Julia |
-| Burning Ship               | Main Ship, The Armada, Space Brain Julia              |
+| Burning Ship               | The Burning Ship, The Armada, Salamander Julia        |
 | Tricorn                    | Lightning Bolts, Spiral Mosaic Julia                  |
-| Celtic                     | Celtic Knot, Tendrils Julia                           |
-| Buffalo                    | Overgrown Cities, Industrial Snowflake Julia          |
-| Phoenix                    | Classic Phoenix Julia, Fiery Phoenix                  |
+| Celtic                     | Leafy Spirals, Tendrils Julia                         |
+| Buffalo                    | Lakeside Forest, Industrial Snowflake Julia           |
+| Phoenix                    | Classic Phoenix Julia, Ember Butterfly                |
 | Multibrot³                 | Three-fold Spirals, Spiral Galaxies Julia             |
 | Multibrot⁴                 | Atomic Spirals Julia, Triple Elephant Valley          |
-| Perpendicular Burning Ship | Tulip Bulb, Battleship Julia                          |
+| Perpendicular Burning Ship | Teardrop, Battleship Julia                            |
 | Perpendicular Mandelbrot   | Seed Pod, Peacock Eyes Julia                          |
-| Triple Dragon              | Triple Dragon Parameter Space, Tank Tread Julia       |
+| Triple Dragon              | Three Dragons, Fire Wheel Julia                       |
 
 Switch fractal types with `f`/`F`, then use `1`–`9` to explore that family's highlights.
 

@@ -11,8 +11,8 @@ import { FamousLocation } from './types';
 
 export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
   createLocation(
-    'Main Ship',
-    'The iconic burning ship silhouette',
+    'Overview',
+    'The whole set, with a ragged, flame-like top edge and the antenna to the left',
     '1',
     FractalType.BurningShip,
     -0.6819541375872399,
@@ -22,7 +22,7 @@ export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'The Armada',
-    'Mini ships along the antenna',
+    'The famous ship on the antenna, with smaller copies trailing to the left',
     '2',
     FractalType.BurningShip,
     -1.80173025652805,
@@ -31,8 +31,8 @@ export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 4, colorOffset: 0.2 }
   ),
   createLocation(
-    'Bow Detail',
-    "Intricate patterns at the ship's bow",
+    'The Burning Ship',
+    'The ship the fractal is named after, with its masts and rigging in flames',
     '3',
     FractalType.BurningShip,
     -1.7500929615866607,
@@ -41,8 +41,8 @@ export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 10, colorOffset: 0.1 }
   ),
   createLocation(
-    'Bacteria Worm',
-    'Worm-like structures with mosaic patterns',
+    'Salamander',
+    'A spotted, segmented body with four branching legs',
     '4',
     FractalType.BurningShipJulia,
     0,
@@ -51,8 +51,8 @@ export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 10, colorOffset: -0.55, juliaC: [0.5179709888623353, 0.8057669844188748] }
   ),
   createLocation(
-    'Wispy Coils',
-    'Wispy coils near the bulbous extrusion from the ship',
+    'Scalloped Cauliflower',
+    'A scalloped cauliflower outline, with c at the cusp near 0.25',
     '5',
     FractalType.BurningShipJulia,
     0,
@@ -66,7 +66,7 @@ export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
   ),
   createLocation(
     'Space Brain',
-    'Brain-like structures from the bottom of the ship',
+    'Brain-like folds in a glowing blue rim around a gold core, with smaller copies on each side',
     '6',
     FractalType.BurningShipJulia,
     0,
@@ -75,8 +75,8 @@ export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
     { cosinePaletteIndex: 5, colorOffset: 0.3, juliaC: [-1.059944784917394, -0.033218825489255054] }
   ),
   createLocation(
-    'Spiral Patterns',
-    'Spiral patterns near the bulbous extrusion',
+    'Spiral Clover',
+    'Four mirrored lobes full of spirals, with c just past the cusp',
     '7',
     FractalType.BurningShipJulia,
     0,
@@ -89,8 +89,8 @@ export const BURNING_SHIP_LOCATIONS: FamousLocation[] = [
     }
   ),
   createLocation(
-    'Detailed Patterns',
-    'Beautiful detailed patterns near the bottom of the ship',
+    'Amethyst Diamond',
+    'A diamond-shaped set whose rim is a chain of spiral-filled bulbs',
     '8',
     FractalType.BurningShipJulia,
     0,
