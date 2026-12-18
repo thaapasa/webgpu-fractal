@@ -5,11 +5,11 @@
  * - Skippy the Magnificent
  */
 
-import { FractalType, getBaseFractalType } from '../../types';
+import { FractalType, getBaseFractalType, isJuliaType } from '../../types';
+import { BookmarkState } from '../BookmarkManager';
 import { BUFFALO_LOCATIONS } from './buffalo';
 import { BURNING_SHIP_LOCATIONS } from './burningShip';
 import { CELTIC_LOCATIONS } from './celtic';
-// Import all location arrays
 import { MANDELBROT_LOCATIONS } from './mandelbrot';
 import { MULTIBROT3_LOCATIONS } from './multibrot3';
 import { MULTIBROT4_LOCATIONS } from './multibrot4';
@@ -70,6 +70,28 @@ export function getLocationByKey(
 export function getLocationsForFractal(fractalType: FractalType): FamousLocation[] {
   const baseType = getBaseFractalType(fractalType);
   return LOCATIONS_BY_FRACTAL.get(baseType) ?? [];
+}
+
+/**
+ * Find the famous location that the given view shows, if any. The fractal type,
+ * the zoom, the centre and the Julia constant must all match; palettes don't
+ * count. Small differences are allowed, so a view restored from a URL, where
+ * the numbers are rounded, still matches.
+ */
+export function findLocationForState(state: BookmarkState): FamousLocation | undefined {
+  return getLocationsForFractal(state.fractalType).find((loc) => {
+    const target = loc.state;
+    if (target.fractalType !== state.fractalType) return false;
+    if (Math.abs(state.zoom / target.zoom - 1) > 1e-3) return false;
+    const tolerance = 1e-3 / target.zoom;
+    if (Math.abs(state.centerX - target.centerX) > tolerance) return false;
+    if (Math.abs(state.centerY - target.centerY) > tolerance) return false;
+    if (!isJuliaType(state.fractalType)) return true;
+    return (
+      Math.abs(state.juliaC[0] - target.juliaC[0]) < 1e-6 &&
+      Math.abs(state.juliaC[1] - target.juliaC[1]) < 1e-6
+    );
+  });
 }
 
 /**

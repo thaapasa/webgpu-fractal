@@ -40,6 +40,7 @@ export interface InputCallbacks {
 
   // Sharing
   onShare?(): void;
+  onSaveScreenshot?(): void;
 
   // UI toggles
   onToggleHelp?(): void;

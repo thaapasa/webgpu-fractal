@@ -151,6 +151,8 @@ The central orchestrator that ties all components together.
 - **URL bookmarking**: Share views via URL hash parameters (`s` to copy link)
 - **Help overlay**: In-app keyboard shortcut reference (`h` to toggle)
 - **Screenshot mode**: Hide all UI for clean screenshots (`Space` to toggle)
+- **Save screenshot**: `i` downloads the fractal as a PNG, named after the fractal and the famous
+  location when the view shows one
 - **Debug overlay**: Shows current fractal type, zoom level, iteration count, palette name, HDR
   status, Julia constant (when applicable), and active post-processing preset
 
@@ -322,6 +324,7 @@ new InputHandler(canvas, viewState, onChange, callbacks);
 | `1`–`9`      | Jump to famous locations (tap or hold)   |
 | `t`          | Toggle tourist mode (auto-exploration)   |
 | `s`          | Copy shareable URL to clipboard          |
+| `i`          | Save the fractal as a PNG                |
 | `h`          | Toggle help overlay                      |
 | `p` / `P`    | Cycle post-processing presets fwd/back   |
 | `Space`      | Toggle screenshot mode                   |

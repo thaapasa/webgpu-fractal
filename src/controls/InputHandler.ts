@@ -452,6 +452,11 @@ export class InputHandler {
         e.preventDefault();
         this.callbacks.onShare?.();
         break;
+      case 'i':
+      case 'I':
+        e.preventDefault();
+        this.callbacks.onSaveScreenshot?.();
+        break;
       case '1':
       case '2':
       case '3':

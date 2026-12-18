@@ -104,6 +104,7 @@ export class HelpOverlay {
           <h3 class="help-section-title">Share</h3>
           <div class="help-section-content">
             ${this.helpRow('S', 'Copy bookmark URL')}
+            ${this.helpRow('I', 'Save screenshot (PNG)')}
           </div>
         </div>
       </div>

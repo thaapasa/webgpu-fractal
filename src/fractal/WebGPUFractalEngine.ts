@@ -11,7 +11,7 @@ import {
   readUrlBookmark,
   updateUrlHash,
 } from '../bookmark/BookmarkManager';
-import { getLocationByKey } from '../bookmark/famousLocations';
+import { findLocationForState, getLocationByKey } from '../bookmark/famousLocations';
 import { InputHandler } from '../controls/InputHandler';
 import {
   COSINE_PALETTE_COUNT,
@@ -236,6 +236,7 @@ export class WebGPUFractalEngine {
       onJuliaPick: (x, y) => this.pickJuliaConstant(x, y),
       onJuliaPickEnd: () => this.endJuliaPicking(),
       onShare: () => this.shareBookmark(),
+      onSaveScreenshot: () => this.saveScreenshot(),
       onLocationSelect: (key) => this.goToLocation(key),
       onLocationAnimate: (key) => this.animateToLocation(key),
       onToggleHelp: () => this.toggleHelp(),
@@ -786,6 +787,31 @@ export class WebGPUFractalEngine {
     updateUrlHash(this.getBookmarkState());
   }
 
+  /**
+   * Save the fractal as a PNG download. The overlays are HTML on top of the
+   * canvas, so they never end up in the image.
+   */
+  private saveScreenshot(): void {
+    const fileName = screenshotFileName(this.getBookmarkState());
+    // A WebGPU canvas can be read only in the task that rendered it, before
+    // the frame is presented, so render and capture together.
+    this.render();
+    this.renderer.canvas.toBlob((blob) => {
+      if (!blob) {
+        this.overlays.notification.error('❌ Failed to save screenshot');
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      link.click();
+      // Give the browser time to start the download before freeing the blob.
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      this.overlays.notification.success(`📷 Saved ${fileName}`);
+    }, 'image/png');
+  }
+
   async shareBookmark(): Promise<void> {
     const success = await copyShareableUrl(this.getBookmarkState());
     this.showShareNotification(success);
@@ -1057,4 +1083,27 @@ export class WebGPUFractalEngine {
     this.postProcessing.destroy();
     this.renderer.destroy();
   }
+}
+
+/**
+ * File name for a screenshot: the fractal type, plus the famous location when
+ * the view shows one. For example "buffalo-lakeside-forest.png".
+ */
+function screenshotFileName(state: BookmarkState): string {
+  // Use the enum name, not the display name, so that "Multibrot (z³)" and
+  // "Multibrot³ Julia" get the same prefix: multibrot3, multibrot3-julia.
+  const fractal = slugify(FractalType[state.fractalType].replace(/([a-z0-9])([A-Z])/g, '$1 $2'));
+  const location = findLocationForState(state);
+  if (!location) return `${fractal}.png`;
+  const place = slugify(location.name);
+  // Overview locations often repeat the fractal name ("Buffalo", "Phoenix").
+  return place.startsWith(fractal) ? `${place}.png` : `${fractal}-${place}.png`;
+}
+
+function slugify(text: string): string {
+  return text
+    .normalize('NFKD') // "³" becomes "3"
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
